@@ -17,7 +17,7 @@ public class RevisionDAO {
             stmt.setDate(3, Date.valueOf(r.getFecha()));
             stmt.executeUpdate();
         }catch (SQLException e) {
-            System.err.println("Error al insertar resvision: " + e.getMessage());
+            System.err.println("Error al insertar resvisión: " + e.getMessage());
         }
     }
     public List<RevisionMedica> obtenerTodos() {

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<VBox spacing="10.0" alignment="CENTER" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.parque.controller.RevisionController"
+        style="-fx-base: #90e0ef; -fx-background-color: #f0f8ff;">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Revisiones Médicas" style="-fx-text-fill: #0077b6; -fx-font-size: 24px"/>
+
+    <HBox spacing="10.0" alignment="CENTER">
+        <ComboBox fx:id="cmbRevisiones" promptText="Dinosaurio"/>
+        <TextField fx:id="txtMotivo" promptText="Motivo de la revision" HBox.hgrow="ALWAYS"/>
+        <Button text="Agregar" onAction="#agregarRevision"/>
+    </HBox>
+
+    <TableView fx:id="tblRevisiones" prefHeight="250.0">
+        <columns>
+            <TableColumn fx:id="colDinosaurio" text="Dinosaurio"/>
+            <TableColumn fx:id="colMotivo" text="Motivo"/>
+            <TableColumn fx:id="colFecha" text="Fecha"/>
+            <TableColumn fx:id="colEstado" text="Estado"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10.0" alignment="CENTER">
+        <Button text="Cambiar estado" onAction="#cambiarEstado"/>
+        <Button text="Eliminar" onAction="#eliminarRevision" style="-fx-base: #e63946;"/>
+        <Button text="Volver a dinosaurios" onAction="#irADinosaurios" style="-fx-base:#0077b6;"/>
+    </HBox>
+</VBox>

@@ -3,6 +3,7 @@ package com.example.parque.dao;
 import com.example.parque.model.*;
 
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,7 +23,7 @@ public class RevisionDAO {
     }
     public List<RevisionMedica> obtenerTodos() {
         List<RevisionMedica> lista = new ArrayList<>();
-        String sql = "SELECT r.id, r.id_dinosaurio, d.nombre, r.motivo, r.fecha, r.atendida " +
+        String sql = "SELECT r.id, r.id_dinosaurio, d.nombre, r.fecha_ingreso, r.motivo, r.atendida " +
                 " FROM revision_medica r JOIN dinosaurio d ON r.id_dinosaurio = d.id";
         try (Connection conn = ConexionBD.conectar();
             PreparedStatement stmt = conn.prepareStatement(sql);
@@ -33,7 +34,7 @@ public class RevisionDAO {
                         rs.getInt("id_dinosaurio"),
                         rs.getString("nombre"),
                         rs.getString("motivo"),
-                        rs.getDate("fecha").toLocalDate(),
+                        rs.getDate("fecha_ingreso").toLocalDate(),
                         rs.getBoolean("atendida")));
             }
         }catch (SQLException e) {

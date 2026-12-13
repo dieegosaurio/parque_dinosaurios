@@ -34,6 +34,7 @@
             <TableColumn fx:id="colPeso" text="Peso (kg)"/>
             <TableColumn fx:id="colDieta" text="Dieta"/>
             <TableColumn fx:id="colRacion" text="Ración (kg)"/>
+            <TableColumn fx:id="colEstado" text="Estado"/>
         </columns>
     </TableView>
 

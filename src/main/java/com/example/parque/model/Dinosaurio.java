@@ -8,6 +8,7 @@ public abstract class Dinosaurio implements Alimentable {
     private String especie;
     private double pesoKg;
     private LocalDate fechaIngreso;
+    private String estado = "Sano";
 
     public Dinosaurio(int id, String name, String especie, double pesoKg, LocalDate fechaIngreso) {
         this.id = id;
@@ -16,6 +17,7 @@ public abstract class Dinosaurio implements Alimentable {
         this.pesoKg = pesoKg;
         this.fechaIngreso = fechaIngreso;
     }
+
     public abstract int getIdDieta();
     public abstract String getDieta();
 
@@ -51,8 +53,16 @@ public abstract class Dinosaurio implements Alimentable {
         return fechaIngreso;
     }
 
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+
     public double getRacionKg() {
-        return calcularRacionKg();
+        return Math.round(calcularRacionKg() * 100) / 100.0;
     }
 
     public void setFechaIngreso(LocalDate fechaIngreso) {

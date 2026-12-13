@@ -25,9 +25,12 @@ public class DinosaurioDAO {
     }
     public List<Dinosaurio> obtenerTodos() {
         List<Dinosaurio> lista = new ArrayList<>();
-        String sql = "SELECT * FROM dinosaurio";
-        try (Connection conn = ConexionBD.conectar();
+        String sql = "SELECT d.*, " +
+                "(SELECT COUNT(*) FROM revision_medica r " +
+                "WHERE r.id_dinosaurio = d.id AND r.atendida = FALSE) AS pendiente " +
+                "FROM dinosaurio d";
 
+        try (Connection conn = ConexionBD.conectar();
             PreparedStatement stmt = conn.prepareStatement(sql);
             ResultSet rs = stmt.executeQuery()) {
 
@@ -38,11 +41,19 @@ public class DinosaurioDAO {
                 double peso = rs.getDouble("peso_kg");
                 LocalDate fecha = rs.getDate("fecha_ingreso").toLocalDate();
                 int dieta = rs.getInt("id_dieta");
+                int pendiente = rs.getInt("pendiente");
 
-                if (dieta == 1) lista.add(new Carnivoro(id,name,especie,peso,fecha));
-                else if (dieta == 2) lista.add(new Herbivoro(id,name,especie,peso,fecha));
-                else if (dieta == 3) lista.add(new Omnivoro(id,name,especie,peso,fecha));
-                else lista.add(new Pescivoro(id,name,especie,peso,fecha));
+
+                Dinosaurio d;
+                if (dieta == 1) d = new Carnivoro(id,name,especie,peso,fecha);
+                else if (dieta == 2) d = new Herbivoro(id,name,especie,peso,fecha);
+                else if (dieta == 3) d = new Omnivoro(id,name,especie,peso,fecha);
+                else d = new Pescivoro(id,name,especie,peso,fecha);
+
+                if (pendiente > 0) {
+                    d.setEstado("Necesita revisión");
+                }
+                lista.add(d);
             }
         } catch (SQLException e){
             System.err.println("Error al listar: " + e.getMessage());

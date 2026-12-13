@@ -30,6 +30,7 @@ public class DinosaurioController implements Initializable {
     @FXML private TableColumn<Dinosaurio, Double> colPeso;
     @FXML private TableColumn<Dinosaurio, String> colDieta;
     @FXML private TableColumn<Dinosaurio, Double> colRacion;
+    @FXML private TableColumn<Dinosaurio, String> colEstado;
 
     private DinosaurioDAO dao = new DinosaurioDAO();
 
@@ -41,6 +42,7 @@ public class DinosaurioController implements Initializable {
         colPeso.setCellValueFactory(new PropertyValueFactory<>("pesoKg"));
         colRacion.setCellValueFactory(new PropertyValueFactory<>("racionKg"));
         cmbDieta.getItems().addAll("Carnívoro", "Herbívoro", "Omnívoro", "Piscívoro");
+        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
         cargarDatos();
     }
 

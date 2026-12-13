@@ -9,7 +9,7 @@ public class Herbivoro extends Dinosaurio {
 
     @Override
     public int getIdDieta() {
-        return 1;
+        return 2;
     }
 
     @Override

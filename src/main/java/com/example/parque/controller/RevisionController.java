@@ -53,7 +53,7 @@ public class RevisionController implements Initializable {
         Dinosaurio d = cmbRevisiones.getSelectionModel().getSelectedItem();
         String motivo = txtMotivo.getText().trim();
         if(d == null || motivo.isEmpty()){
-            mostrarMensaje("Seleccione un dinosaurio e ingrse el motivo", Alert.AlertType.WARNING);
+            mostrarMensaje("Seleccione un dinosaurio e ingrese el motivo", Alert.AlertType.WARNING);
             return;
         }
         revisionDAO.insertar(new RevisionMedica(0, d.getId(), "", motivo, LocalDate.now(), false));

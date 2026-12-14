@@ -65,9 +65,6 @@ public abstract class Dinosaurio implements Alimentable {
         return Math.round(calcularRacionKg() * 100) / 100.0;
     }
 
-    public void setFechaIngreso(LocalDate fechaIngreso) {
-        this.fechaIngreso = fechaIngreso;
-    }
     @Override
     public String toString() {
         return name + " (" + getDieta() + ")";

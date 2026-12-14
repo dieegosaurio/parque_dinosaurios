@@ -23,7 +23,7 @@ public class RevisionDAO {
     }
     public List<RevisionMedica> obtenerTodos() {
         List<RevisionMedica> lista = new ArrayList<>();
-        String sql = "SELECT r.id, r.id_dinosaurio, d.nombre, r.fecha_ingreso, r.motivo, r.atendida " +
+        String sql = "SELECT r.id, r.id_dinosaurio, d.nombre, d.fecha_ingreso, r.motivo, r.atendida " +
                 " FROM revision_medica r JOIN dinosaurio d ON r.id_dinosaurio = d.id";
         try (Connection conn = ConexionBD.conectar();
             PreparedStatement stmt = conn.prepareStatement(sql);

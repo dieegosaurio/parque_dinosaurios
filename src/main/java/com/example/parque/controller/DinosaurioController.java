@@ -62,7 +62,7 @@ public class DinosaurioController implements Initializable {
         int dieta = cmbDieta.getSelectionModel().getSelectedIndex() + 1;
 
         if(nombre.isEmpty() || especie.isEmpty() || dieta == 0){
-            mostrarMensaje("Complete todos los campos", Alert.AlertType.ERROR);
+            mostrarMensaje("Complete todos los campos", Alert.AlertType.WARNING);
             return;
         }
 
@@ -70,11 +70,11 @@ public class DinosaurioController implements Initializable {
         try {
             peso = Double.parseDouble(txtPeso.getText().trim());
         }catch (NumberFormatException e){
-            mostrarMensaje("Ingrese un número", Alert.AlertType.WARNING);
+            mostrarMensaje("Ingrese un número", Alert.AlertType.ERROR);
             return;
         }
         if (peso <= 0){
-            mostrarMensaje("El peso debe ser mayor a 0", Alert.AlertType.WARNING);
+            mostrarMensaje("El peso debe ser mayor a 0", Alert.AlertType.ERROR);
             return;
         }
         LocalDate hoy = LocalDate.now();

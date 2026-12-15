@@ -96,7 +96,7 @@ public class RevisionController implements Initializable {
             mostrarMensaje("Seleccione una revisión", Alert.AlertType.WARNING);
             return;
         }
-        if (!confirmar("¿Desea eliminar a " + r.getNombreDinosaurio() + "?"))
+        if (!confirmar("¿Desea eliminar la revisión de " + r.getNombreDinosaurio() + "?"))
             return;
         try {
             revisionRepo.eliminar(r.getId());

@@ -7,7 +7,7 @@
     <groupId>com.example</groupId>
     <artifactId>parque</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>paque</name>
+    <name>parque</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

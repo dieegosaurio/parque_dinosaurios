@@ -24,7 +24,7 @@
         <Button text="Agregar" onAction="#agregarDinosaurio"/>
         <Button text="Editar" onAction="#editarDinosaurio"/>
         <Button text="Eliminar" onAction="#eliminarDinosaurio" style="-fx-base: #c1440e;"/>
-        <Button text="Ir a revisiones" onAction="#irARevisiones" style="-fx-base: #8d5a2;"/>
+        <Button text="Ir a revisiones" onAction="#irARevisiones" style="-fx-base: #8d5a2b;"/>
     </HBox>
 
     <TableView fx:id="tblDinosaurio" prefHeight="250.0" onMouseClicked="#seleccionarDinosaurio">

@@ -1,9 +1,9 @@
 package com.example.parque.controller;
 
-import com.example.parque.dao.DinosaurioDAO;
-import com.example.parque.dao.RevisionDAO;
-import com.example.parque.model.Dinosaurio;
-import com.example.parque.model.RevisionMedica;
+
+import com.example.parque.model.*;
+import com.example.parque.repository.DinosaurioRepository;
+import com.example.parque.repository.RevisionRepository;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -18,7 +18,9 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
+import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.Optional;
 import java.util.ResourceBundle;
 
 public class RevisionController implements Initializable {
@@ -31,36 +33,47 @@ public class RevisionController implements Initializable {
     @FXML private TableColumn<RevisionMedica, LocalDate> colFecha;
     @FXML private TableColumn<RevisionMedica, String> colEstado;
 
-    private RevisionDAO revisionDAO = new RevisionDAO();
-    private DinosaurioDAO dinosaurioDAO = new DinosaurioDAO();
+    private RevisionRepository revisionRepo = new RevisionRepository();
+    private DinosaurioRepository dinosaurioRepo = new DinosaurioRepository();
 
     @Override
-    public void initialize(URL location, ResourceBundle resources) {
+    public  void initialize(URL location, ResourceBundle resource){
         colDinosaurio.setCellValueFactory(new PropertyValueFactory<>("nombreDinosaurio"));
         colMotivo.setCellValueFactory(new PropertyValueFactory<>("motivo"));
         colFecha.setCellValueFactory(new PropertyValueFactory<>("fecha"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
 
-        cmbRevisiones.setItems(FXCollections.observableArrayList(dinosaurioDAO.obtenerTodos()));
+        try {
+            cmbRevisiones.setItems(FXCollections.observableArrayList(dinosaurioRepo.obtenerTodos()));
+        }catch (SQLException e){
+            mostrarMensaje("Error al cargar dinosaurios: " + e.getMessage(), Alert.AlertType.ERROR);
+        }
         cargarDatos();
     }
-    private void cargarDatos() {
-        tblRevisiones.setItems(FXCollections.observableArrayList(revisionDAO.obtenerTodos()));
+    private void cargarDatos(){
+        try {
+            tblRevisiones.setItems(FXCollections.observableArrayList(revisionRepo.obtenerTodos()));
+        }catch (SQLException e){
+            mostrarMensaje("Error al cargar revisiones: " + e.getMessage(), Alert.AlertType.ERROR);
+        }
     }
 
     @FXML
     private void agregarRevision(){
         Dinosaurio d = cmbRevisiones.getSelectionModel().getSelectedItem();
         String motivo = txtMotivo.getText().trim();
-        if(d == null || motivo.isEmpty()){
+        if(d== null || motivo.isEmpty()){
             mostrarMensaje("Seleccione un dinosaurio e ingrese el motivo", Alert.AlertType.WARNING);
             return;
         }
-        revisionDAO.insertar(new RevisionMedica(0, d.getId(), "", motivo, LocalDate.now(), false));
-        txtMotivo.setText("");
-        cargarDatos();
+        try {
+            revisionRepo.insertar(new RevisionMedica(0, d.getId(), "", motivo, LocalDate.now(), false));
+            txtMotivo.setText("");
+            cargarDatos();
+        }catch (SQLException e){
+            mostrarMensaje("No se pudo guardar la revisión" + e.getMessage(), Alert.AlertType.ERROR);
+        }
     }
-
     @FXML
     private void cambiarEstado(){
         RevisionMedica r = tblRevisiones.getSelectionModel().getSelectedItem();
@@ -68,19 +81,29 @@ public class RevisionController implements Initializable {
             mostrarMensaje("Seleccione una revisión", Alert.AlertType.WARNING);
             return;
         }
-        revisionDAO.actualizarEstado(r.getId(), !r.isAtendida());
-        cargarDatos();
+        try {
+            revisionRepo.actualizarEstado(r.getId(), !r.isAtendida());
+            cargarDatos();
+        }catch (SQLException e){
+            mostrarMensaje("No se pudo cambiar el estado: " + e.getMessage(), Alert.AlertType.ERROR);
+        }
     }
 
     @FXML
     private void eliminarRevision(){
         RevisionMedica r = tblRevisiones.getSelectionModel().getSelectedItem();
-        if(r == null){
+        if(r==null){
             mostrarMensaje("Seleccione una revisión", Alert.AlertType.WARNING);
             return;
         }
-        revisionDAO.eliminar(r.getId());
-        cargarDatos();
+        if (!confirmar("¿Desea eliminar a " + r.getNombreDinosaurio() + "?"))
+            return;
+        try {
+            revisionRepo.eliminar(r.getId());
+            cargarDatos();
+        }catch (SQLException e){
+            mostrarMensaje("No se pudo eliminar: " + e.getMessage(), Alert.AlertType.ERROR);
+        }
     }
 
     private void mostrarMensaje(String titulo, Alert.AlertType tipo){
@@ -89,17 +112,24 @@ public class RevisionController implements Initializable {
         alert.setContentText(titulo);
         alert.showAndWait();
     }
+    private boolean confirmar(String mensaje){
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        Optional<ButtonType> respuesta = alert.showAndWait();
+        return respuesta.isPresent() && respuesta.get() == ButtonType.OK;
+    }
 
     @FXML
     private void irADinosaurios(ActionEvent event){
-        try{
+        try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/parque/views/dinosaurios.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.show();
         }catch (IOException e){
-            System.err.println("Error: " + e.getMessage());
+            System.err.println("ERROR: " + e.getMessage());
         }
     }
 }
